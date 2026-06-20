@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f4f7fb;
+    color: #1d2533;
+}
+
+.shop-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px;
+}
+
+.shop-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.shop-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.shop-header p {
+    margin: 12px auto 0;
+    max-width: 640px;
+    color: #5e6d82;
+}
+
+.shop-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-bottom: 32px;
+}
+
+.shop-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    padding: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shop-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.13);
+}
+
+.shop-box h2 {
+    margin-top: 0;
+    font-size: 1.35rem;
+}
+
+.price {
+    margin: 12px 0 8px;
+    font-weight: 700;
+    color: #0f6e76;
+}
+
+.description {
+    margin: 0 0 20px;
+    color: #677285;
+    line-height: 1.5;
+}
+
+.shop-box button,
+.checkout-button {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 18px;
+    background: #0f6e76;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.shop-box button:hover,
+.checkout-button:hover {
+    background: #0a545b;
+}
+
+.cart-summary {
+    background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 24px;
+    padding: 28px;
+    max-width: 360px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cart-summary h2 {
+    margin-top: 0;
+}
+
+.cart-box {
+    background: #eef6f8;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.checkout-button {
+    max-width: 100%;
+}
+
+@media (min-width: 860px) {
+    .shop-page {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 28px;
+        align-items: start;
+    }
+
+    .shop-grid {
+        margin-bottom: 0;
+    }
+
+    .cart-summary {
+        margin: 0;
+    }
+}
