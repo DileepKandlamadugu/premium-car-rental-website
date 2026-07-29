@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Manupulation</title>
+</head>
+<body>
+    <h1 id="heading">DOM Manipulation</h1>
+    <!-- <h2 id="subheading">Hello man how are you?</h2> -->
+    <script>
+        let h1 = document.querySelector("#heading");
+        console.log(h1.innerText);
+        h1.innerText = "DOM Manipulation using JS";
+        console.log(h1.innerText);
+
+        h1.style.color = "blue";
+        h1.style.fontSize = "50px";
+        h1.style.backgroundColor = "beige";
+        h1.style.padding = "20px";
+        
+        //let h2 = document.querySelector("#subheading");
+        //h1.style.color = "blue";
+        //h2.style.color = "green";   
+    </script>
+    
+</body>
+</html>

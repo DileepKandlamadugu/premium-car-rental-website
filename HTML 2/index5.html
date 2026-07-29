@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .btn-container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .startBtn{
+            background-color: green;
+            padding: 10px 20px;
+            border: none;
+            
+        }
+        .stopBtn{
+            background-color: red;
+            padding: 10px 20px;
+            border: none;       
+
+        }
+        .resumeBtn{
+            background-color: rgb(220, 244, 39);
+            padding:10px 20px;
+            border: none;
+ 
+        }
+        .resetBtn{
+            background-color: rgb(14, 122, 181);
+            padding : 10px 20px;
+            border: none;
+        }
+
+    </style>
+    
+</head>
+<body>
+    <h1>Counter</h1>
+    <h2>0</h2>
+
+    <div class = "btn-container">
+        <button class = "btn startBtn" id = "decrease">start</button>
+        <button class = "btn stopBtn" id = "reset">stop</button>
+        <button class = "btn resumeBtn" id = "increase">Resume</button>
+        <button class = "btn resetBtn " id = "reset">Reset</button>
+
+    </div>
+    <script>
+        let count = 0;
+        let clockId = null;
+
+        function updateCounter(){
+            let h2 = document.querySelector("h2");
+            h2.innerText = count;
+        }
+        function start(){
+            if(clockId !=null){
+                clearInterval(clockId);
+            }
+            clockId = setInterval(() => {
+                count++;
+                updateCounter();
+            }, 1000);
+         }
+
+         function stop(){
+            clearInterval(clockId);
+         }  
+         function reset(){
+            count = 0;
+            let h2 = document.querySelector("h2");
+            h2.innerText = count;
+         }
+
+
+
+
+         let startBtn = document.querySelector(".startBtn");
+         startBtn.addEventListener("click", start);
+
+         let stopBtn = document.querySelector(".stopBtn");
+         stopBtn.addEventListener("click", () => {
+            clearInterval(clockId);
+         });
+         let resumeBtn = document.querySelector(".resumeBtn");
+         resumeBtn.addEventListener("click", resume);
+
+         let resetBtn = document.querySelector(".resetBtn");
+         resetBtn.addEventListener("click", () => {
+            count = 0;
+            let h2 = document.querySelector("h2");
+            h2.innerText = count;
+         });
+
+    </script>
+</body>
+</html>

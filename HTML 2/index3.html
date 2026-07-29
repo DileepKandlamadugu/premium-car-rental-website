@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM MANIPULATION</title>
+    <style>
+        body{
+            background-color: lightyellow;
+        }
+        .card{
+            background-color: lightblue;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            height: 200px;
+        }
+        </style>
+</head>
+<body>
+    <H1>DOM MANIPULATION</H1>
+    <h4> Using property classlist</h4>
+    <div>
+        <p> this the description </p>
+        <p> This is another paragraph </p>
+        
+
+        <script>
+            let body = document.querySelector("body");
+
+            document.querySelector("h1").style.color = "blue";
+            document.querySelector("h4").style.color = "thickorange";
+
+
+            let card = document.createElement("div");
+            let item1 = document.createElement("p");
+            let item2 = document.createElement("p");
+
+            item1.textContent = "Name : Dileep"
+            item2.textContent = "Hobbies : Trading"
+
+            card.appendChild(item1,item2);
+            body.appendChild(card);
+
+            card.className = "card";
+           
+        </script>
+    </div>
+</body>
+</html>
